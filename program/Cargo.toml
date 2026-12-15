@@ -13,6 +13,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 pinocchio = { workspace = true }
 pinocchio-system = { workspace = true }
+solana-hash = { workspace = true }
 solana-pq-key-registry-interface = { workspace = true }
 
 # Off-chain builds (tests, IDE) need a software curve check for

@@ -18,6 +18,7 @@ std = [
 ]
 
 [dependencies]
+solana-hash = { workspace = true }
 solana-instruction = { workspace = true, optional = true }
 solana-pubkey = { workspace = true, optional = true, features = ["curve25519"] }
 solana-sha256-hasher = { workspace = true }

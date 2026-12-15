@@ -14,6 +14,7 @@ bip39 = { workspace = true }
 clap = { workspace = true }
 rpassword = { workspace = true }
 solana-derivation-path = { workspace = true }
+solana-hash = { workspace = true }
 solana-keypair = { workspace = true, features = ["seed-derivable"] }
 solana-pq-key-registry-interface = { workspace = true, features = ["std"] }
 solana-pq-key-registry-keys = { workspace = true }
