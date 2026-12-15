@@ -172,8 +172,12 @@ fn process_create(
     if system_program.address() != &pinocchio_system::ID {
         return Err(ProgramError::IncorrectProgramId);
     }
+    // `derive_program_address` hashes with `sol_sha256` and checks the curve
+    // with `sol_curve_validate_point`, which costs far less than a
+    // `create_program_address` syscall per bump tried.
     let (expected, bump) =
-        Address::find_program_address(&[REGISTRY_SEED, wallet.address().as_ref()], program_id);
+        Address::derive_program_address(&[REGISTRY_SEED, wallet.address().as_ref()], program_id)
+            .ok_or(ProgramError::InvalidSeeds)?;
     if *registry.address() != expected {
         return Err(err(RegistryError::InvalidRegistryAddress));
     }
